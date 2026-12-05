@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "hallmark": {
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "computedHash": "e5d4ee5cf0af2dcc81a23ef49b587fbfd71236ff9f9df9da12d3bf347e26e572",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "source": "nutlope/hallmark",
+      "sourceType": "github"
+    },
+    "laravel-best-practices": {
+      "commit": "7d886a5f256dae52cdbf24eaef58e1b42b1387ab",
+      "computedHash": "a92d7c727eaa27cb5153af54203ff6dbf283bf4b6b31aad6f6a12517b471a306",
+      "skillPath": ".ai/laravel/skill/laravel-best-practices/SKILL.md",
+      "source": "laravel/boost",
+      "sourceType": "github"
+    },
+    "laravel-security-audit": {
+      "commit": "87b76a6084fa1f194041f2bf931451a248c8a662",
+      "computedHash": "91293a38f4157458f8f3a7f6111a290e15f86f425ac8a011a55129a5c2c5ca1b",
+      "skillPath": "skills/laravel-security-audit/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "pest-plugin-agent": {
+      "commit": "5228f2bce1c1de72c1a6ffe98d9ba0fc435a6af6",
+      "computedHash": "91aef668106d5c633815bb3af75035010d63144a3995e10f7a1dcff58ca3bacb",
+      "skillPath": "resources/boost/skills/pest-plugin-agent/SKILL.md",
+      "source": "pestphp/pest-plugin-agent",
+      "sourceType": "github"
+    },
+    "tailwind-4-docs": {
+      "commit": "634ec184c36e495fae1d8cf7975df7e6969e3a89",
+      "computedHash": "263961b82698e3defdb26dd6a1b7328044517e67a3bbe91c1b33bb2a4273f4ee",
+      "skillPath": "skills/tailwind-4-docs/SKILL.md",
+      "source": "Lombiq/Tailwind-Agent-Skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
