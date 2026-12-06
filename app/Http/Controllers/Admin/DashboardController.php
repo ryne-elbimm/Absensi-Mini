@@ -39,16 +39,40 @@ class DashboardController extends Controller
             ->whereHas('user', fn ($q) => $q->active())
             ->count();
 
+        $completedTasksTodayCount = TaskAssignment::query()
+            ->where('status', TaskAssignment::STATUS_COMPLETED)
+            ->whereHas('workSchedule', fn ($q) => $q->whereDate('work_date', $today))
+            ->whereHas('user', fn ($q) => $q->active())
+            ->count();
+
         $pendingLeavesCount = LeaveRequest::query()
             ->where('status', LeaveRequest::STATUS_PENDING)
             ->count();
+
+        $todaySchedules = WorkSchedule::query()
+            ->with(['user:id,name,identity_number', 'shift:id,name', 'attendance'])
+            ->whereDate('work_date', $today)
+            ->whereHas('user', fn ($q) => $q->active())
+            ->orderBy('scheduled_start_at')
+            ->limit(8)
+            ->get();
+
+        $latestPendingLeaves = LeaveRequest::query()
+            ->with('user:id,name,identity_number')
+            ->where('status', LeaveRequest::STATUS_PENDING)
+            ->orderByDesc('created_at')
+            ->limit(5)
+            ->get();
 
         return view('admin.dashboard', [
             'activeMembersCount' => $activeMembersCount,
             'scheduledTodayCount' => $scheduledTodayCount,
             'presentTodayCount' => $presentTodayCount,
             'pendingTasksTodayCount' => $pendingTasksTodayCount,
+            'completedTasksTodayCount' => $completedTasksTodayCount,
             'pendingLeavesCount' => $pendingLeavesCount,
+            'todaySchedules' => $todaySchedules,
+            'latestPendingLeaves' => $latestPendingLeaves,
         ]);
     }
 }

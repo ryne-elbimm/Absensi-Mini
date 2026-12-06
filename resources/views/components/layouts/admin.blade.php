@@ -51,6 +51,9 @@
                         'admin.karyawan-akun' => request()->routeIs('admin.karyawan-akun', 'admin.users.*'),
                         'admin.bagian-kerja' => request()->routeIs('admin.bagian-kerja', 'admin.departments.*'),
                         'admin.shift-jadwal' => request()->routeIs('admin.shift-jadwal', 'admin.schedules.*', 'admin.shifts.*'),
+                        'admin.absensi-izin' => request()->routeIs('admin.absensi-izin', 'admin.attendances.*', 'admin.leaves.*'),
+                        'admin.tugas' => request()->routeIs('admin.tugas', 'admin.tasks.*'),
+                        'admin.pengumuman' => request()->routeIs('admin.pengumuman', 'admin.announcements.*'),
                         default => request()->routeIs($item['route']),
                     };
                 @endphp
