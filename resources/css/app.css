@@ -2,11 +2,58 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
-@source "../**/*.blade.php";
-@source "../**/*.js";
-@source "../**/*.vue";
+@source '../**/*.blade.php';
+@source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --color-primary: #00652C;
+    --color-primary-container: #15803D;
+    --color-on-primary: #FFFFFF;
+    --color-secondary-container: #C4EDC6;
+    --color-on-secondary-container: #14532D;
+
+    --color-accent: #EA580C;
+    --color-surface: #F6FBF2;
+    --color-surface-low: #F0F5EC;
+    --color-surface-card: #FFFFFF;
+    --color-outline: #BECABC;
+    --color-ink: #181D17;
+    --color-ink-muted: #3F493F;
+
+    --color-success: #15803D;
+    --color-success-bg: #DCFCE7;
+    --color-warning: #B45309;
+    --color-warning-bg: #FEF3C7;
+    --color-info: #0369A1;
+    --color-info-bg: #E0F2FE;
+    --color-error: #BA1A1A;
+    --color-error-bg: #FFDAD6;
+}
+
+@layer base {
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--color-surface);
+        color: var(--color-ink);
+    }
+
+    h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
 }
