@@ -11,7 +11,7 @@ class SettingSeeder extends Seeder
     {
         $settings = [
             ['key' => 'store_name', 'value' => 'Toserba Absensi Mini', 'group' => 'general'],
-            ['key' => 'late_tolerance_minutes', 'value' => '15', 'group' => 'attendance'],
+            ['key' => 'late_tolerance_minutes', 'value' => '10', 'group' => 'attendance'],
             ['key' => 'checkin_window_before_minutes', 'value' => '60', 'group' => 'attendance'],
             ['key' => 'checkout_window_after_minutes', 'value' => '240', 'group' => 'attendance'],
         ];
