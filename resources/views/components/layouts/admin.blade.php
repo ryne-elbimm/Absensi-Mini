@@ -7,6 +7,17 @@
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
     <title>{{ $title ?? 'Admin' }} — Absensi Mini</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('absensi-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (saved === 'dark' || (!saved && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (_) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -87,8 +98,12 @@
     <div class="flex min-w-0 flex-1 flex-col">
         <header class="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-outline/60 bg-surface-card/95 px-4 py-3 backdrop-blur lg:px-6">
             <div class="flex items-center gap-3 min-w-0">
-                <button type="button" id="admin-drawer-open" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-outline/80 bg-surface-card text-ink hover:bg-surface-low lg:hidden" aria-label="Buka menu">
-                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+                <button type="button" id="admin-drawer-open" aria-expanded="false" aria-controls="admin-sidebar" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-outline/80 bg-surface-card text-ink hover:bg-surface-low active:scale-95 transition-all lg:hidden cursor-pointer" aria-label="Buka atau tutup menu">
+                    <span class="hamburger-box" aria-hidden="true">
+                        <span class="hamburger-line hamburger-line-1"></span>
+                        <span class="hamburger-line hamburger-line-2"></span>
+                        <span class="hamburger-line hamburger-line-3"></span>
+                    </span>
                 </button>
                 <div class="min-w-0">
                     <h1 class="font-display text-lg sm:text-xl font-bold text-ink truncate">{{ $title ?? 'Dashboard' }}</h1>
@@ -97,9 +112,12 @@
                     @endisset
                 </div>
             </div>
-            <div class="hidden sm:flex items-center gap-2 text-xs text-ink-muted font-mono shrink-0">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">today</span>
-                <span>{{ now()->translatedFormat('d M Y') }}</span>
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="hidden sm:flex items-center gap-2 text-xs text-ink-muted font-mono">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">today</span>
+                    <span>{{ now()->translatedFormat('d M Y') }}</span>
+                </div>
+                <x-ui.theme-toggle />
             </div>
         </header>
 
@@ -131,9 +149,15 @@
             openBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
 
-        openBtn?.addEventListener('click', () => setDrawer(true));
+        openBtn?.addEventListener('click', () => {
+            const isOpen = openBtn.getAttribute('aria-expanded') === 'true';
+            setDrawer(!isOpen);
+        });
         closeBtn?.addEventListener('click', () => setDrawer(false));
         backdrop?.addEventListener('click', () => setDrawer(false));
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setDrawer(false);
+        });
 
         sidebar?.querySelectorAll('nav a').forEach((link) => {
             link.addEventListener('click', () => {
