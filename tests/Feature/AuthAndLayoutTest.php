@@ -20,7 +20,9 @@ class AuthAndLayoutTest extends TestCase
 
     public function test_admin_can_login_and_access_all_nine_admin_routes(): void
     {
-        $admin = User::query()->where('identity_number', 'ADM001')->firstOrFail();
+        $admin = User::factory()->admin()->create([
+            'identity_number' => 'ADM999',
+        ]);
 
         $response = $this->post(route('login.attempt'), [
             'identity_number' => $admin->identity_number,
