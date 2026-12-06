@@ -40,12 +40,12 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="password" class="block text-sm font-medium text-ink mb-1">Password Awal</label>
-                    <input id="password" name="password" type="password" required class="w-full min-h-[44px] rounded-lg border border-outline px-3 text-sm text-ink">
+                    <x-ui.password-input id="password" name="password" :required="true" autocomplete="new-password" placeholder="Minimal 6 karakter" />
                     @error('password') <p class="mt-1 text-xs text-error">{{ $message }}</p> @enderror
                 </div>
                 <div>
                     <label for="password_confirmation" class="block text-sm font-medium text-ink mb-1">Konfirmasi Password</label>
-                    <input id="password_confirmation" name="password_confirmation" type="password" required class="w-full min-h-[44px] rounded-lg border border-outline px-3 text-sm text-ink">
+                    <x-ui.password-input id="password_confirmation" name="password_confirmation" :required="true" autocomplete="new-password" placeholder="Ulangi password" />
                 </div>
             </div>
 

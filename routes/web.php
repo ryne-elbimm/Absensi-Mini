@@ -4,7 +4,8 @@ use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementContro
 use App\Http\Controllers\Admin\AttendanceLeaveController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DepartmentController;
-use App\Http\Controllers\Admin\ModulePlaceholderController as AdminPlaceholderController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\ShiftController;
 use App\Http\Controllers\Admin\TaskController as AdminTaskController;
 use App\Http\Controllers\Admin\UserAccountController;
@@ -97,12 +98,9 @@ Route::prefix('admin')
         Route::put('/tugas/{task}', [AdminTaskController::class, 'update'])->name('tasks.update');
         Route::post('/tugas/{task}/redistribute', [AdminTaskController::class, 'redistribute'])->name('tasks.redistribute');
 
-        // 7. Laporan (Batch 4/5)
-        Route::get('/laporan', [AdminPlaceholderController::class, 'show'])
-            ->defaults('title', 'Laporan')
-            ->defaults('subtitle', 'Rekap absensi dan ekspor Excel berdasarkan periode, shift, dan bagian.')
-            ->defaults('phase', 'Batch 4')
-            ->name('laporan');
+        // 7. Laporan
+        Route::get('/laporan', [ReportController::class, 'index'])->name('laporan');
+        Route::get('/laporan/export', [ReportController::class, 'export'])->name('laporan.export');
 
         // 8. Pengumuman
         Route::get('/pengumuman', [AdminAnnouncementController::class, 'index'])->name('pengumuman');
@@ -113,12 +111,9 @@ Route::prefix('admin')
         Route::patch('/pengumuman/{announcement}/publish', [AdminAnnouncementController::class, 'publish'])->name('announcements.publish');
         Route::patch('/pengumuman/{announcement}/archive', [AdminAnnouncementController::class, 'archive'])->name('announcements.archive');
 
-        // 9. Pengaturan (Batch 4/5)
-        Route::get('/pengaturan', [AdminPlaceholderController::class, 'show'])
-            ->defaults('title', 'Pengaturan')
-            ->defaults('subtitle', 'Konfigurasi nama toko, toleransi keterlambatan, dan jendela waktu absensi.')
-            ->defaults('phase', 'Batch 4')
-            ->name('pengaturan');
+        // 9. Pengaturan
+        Route::get('/pengaturan', [SettingController::class, 'index'])->name('pengaturan');
+        Route::put('/pengaturan', [SettingController::class, 'update'])->name('pengaturan.update');
     });
 
 Route::prefix('member')
