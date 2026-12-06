@@ -46,7 +46,14 @@
 
         <nav aria-label="Menu Admin" class="flex-1 overflow-y-auto p-3 flex flex-col gap-1">
             @foreach ($navItems as $item)
-                @php $active = request()->routeIs($item['route']); @endphp
+                @php
+                    $active = match ($item['route']) {
+                        'admin.karyawan-akun' => request()->routeIs('admin.karyawan-akun', 'admin.users.*'),
+                        'admin.bagian-kerja' => request()->routeIs('admin.bagian-kerja', 'admin.departments.*'),
+                        'admin.shift-jadwal' => request()->routeIs('admin.shift-jadwal', 'admin.schedules.*', 'admin.shifts.*'),
+                        default => request()->routeIs($item['route']),
+                    };
+                @endphp
                 <a href="{{ route($item['route']) }}"
                    @if ($active) aria-current="page" @endif
                    class="min-h-[44px] px-3 py-2 rounded-lg flex items-center gap-3 text-sm font-medium transition-colors {{ $active ? 'bg-secondary-container text-on-secondary-container' : 'text-ink-muted hover:bg-surface-low hover:text-ink' }}">
