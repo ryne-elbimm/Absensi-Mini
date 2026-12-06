@@ -1,14 +1,21 @@
 <?php
 
+use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
+use App\Http\Controllers\Admin\AttendanceLeaveController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DepartmentController;
 use App\Http\Controllers\Admin\ModulePlaceholderController as AdminPlaceholderController;
 use App\Http\Controllers\Admin\ShiftController;
+use App\Http\Controllers\Admin\TaskController as AdminTaskController;
 use App\Http\Controllers\Admin\UserAccountController;
 use App\Http\Controllers\Admin\WorkScheduleController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Member\AnnouncementController as MemberAnnouncementController;
+use App\Http\Controllers\Member\AttendanceController as MemberAttendanceController;
 use App\Http\Controllers\Member\BerandaController as MemberBerandaController;
-use App\Http\Controllers\Member\ModulePlaceholderController as MemberPlaceholderController;
+use App\Http\Controllers\Member\HistoryController as MemberHistoryController;
+use App\Http\Controllers\Member\LeaveRequestController as MemberLeaveRequestController;
+use App\Http\Controllers\Member\TaskController as MemberTaskController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -73,34 +80,44 @@ Route::prefix('admin')
         Route::put('/shifts/{shift}', [ShiftController::class, 'update'])->name('shifts.update');
         Route::patch('/shifts/{shift}/toggle-active', [ShiftController::class, 'toggleActive'])->name('shifts.toggle-active');
 
-        Route::get('/absensi-izin', [AdminPlaceholderController::class, 'show'])
-            ->defaults('title', 'Absensi & Izin')
-            ->defaults('subtitle', 'Pantau absensi harian, koreksi manual ber-audit, dan persetujuan izin.')
-            ->defaults('phase', 'Batch 3')
-            ->name('absensi-izin');
+        // 5. Absensi & Izin
+        Route::get('/absensi-izin', [AttendanceLeaveController::class, 'index'])->name('absensi-izin');
+        Route::get('/absensi-izin/absensi/{schedule}', [AttendanceLeaveController::class, 'showAttendance'])->name('attendances.show');
+        Route::post('/absensi-izin/absensi/{schedule}/manual', [AttendanceLeaveController::class, 'manualUpsert'])->name('attendances.manual');
+        Route::get('/absensi-izin/izin/{leave}', [AttendanceLeaveController::class, 'showLeave'])->name('leaves.show');
+        Route::post('/absensi-izin/izin/{leave}/approve', [AttendanceLeaveController::class, 'approveLeave'])->name('leaves.approve');
+        Route::post('/absensi-izin/izin/{leave}/reject', [AttendanceLeaveController::class, 'rejectLeave'])->name('leaves.reject');
 
-        Route::get('/tugas', [AdminPlaceholderController::class, 'show'])
-            ->defaults('title', 'Manajemen Tugas')
-            ->defaults('subtitle', 'Buat tugas per shift dan bagian kerja dengan distribusi otomatis.')
-            ->defaults('phase', 'Batch 4')
-            ->name('tugas');
+        // 6. Manajemen Tugas
+        Route::get('/tugas', [AdminTaskController::class, 'index'])->name('tugas');
+        Route::get('/tugas/tambah', [AdminTaskController::class, 'create'])->name('tasks.create');
+        Route::post('/tugas', [AdminTaskController::class, 'store'])->name('tasks.store');
+        Route::get('/tugas/{task}', [AdminTaskController::class, 'show'])->name('tasks.show');
+        Route::get('/tugas/{task}/edit', [AdminTaskController::class, 'edit'])->name('tasks.edit');
+        Route::put('/tugas/{task}', [AdminTaskController::class, 'update'])->name('tasks.update');
+        Route::post('/tugas/{task}/redistribute', [AdminTaskController::class, 'redistribute'])->name('tasks.redistribute');
 
+        // 7. Laporan (Batch 4/5)
         Route::get('/laporan', [AdminPlaceholderController::class, 'show'])
             ->defaults('title', 'Laporan')
             ->defaults('subtitle', 'Rekap absensi dan ekspor Excel berdasarkan periode, shift, dan bagian.')
-            ->defaults('phase', 'Batch 5')
+            ->defaults('phase', 'Batch 4')
             ->name('laporan');
 
-        Route::get('/pengumuman', [AdminPlaceholderController::class, 'show'])
-            ->defaults('title', 'Pengumuman')
-            ->defaults('subtitle', 'Buat, terbitkan, dan arsipkan pengumuman operasional toko.')
-            ->defaults('phase', 'Batch 5')
-            ->name('pengumuman');
+        // 8. Pengumuman
+        Route::get('/pengumuman', [AdminAnnouncementController::class, 'index'])->name('pengumuman');
+        Route::get('/pengumuman/tambah', [AdminAnnouncementController::class, 'create'])->name('announcements.create');
+        Route::post('/pengumuman', [AdminAnnouncementController::class, 'store'])->name('announcements.store');
+        Route::get('/pengumuman/{announcement}/edit', [AdminAnnouncementController::class, 'edit'])->name('announcements.edit');
+        Route::put('/pengumuman/{announcement}', [AdminAnnouncementController::class, 'update'])->name('announcements.update');
+        Route::patch('/pengumuman/{announcement}/publish', [AdminAnnouncementController::class, 'publish'])->name('announcements.publish');
+        Route::patch('/pengumuman/{announcement}/archive', [AdminAnnouncementController::class, 'archive'])->name('announcements.archive');
 
+        // 9. Pengaturan (Batch 4/5)
         Route::get('/pengaturan', [AdminPlaceholderController::class, 'show'])
             ->defaults('title', 'Pengaturan')
             ->defaults('subtitle', 'Konfigurasi nama toko, toleransi keterlambatan, dan jendela waktu absensi.')
-            ->defaults('phase', 'Batch 5')
+            ->defaults('phase', 'Batch 4')
             ->name('pengaturan');
     });
 
@@ -110,23 +127,14 @@ Route::prefix('member')
     ->group(function () {
         Route::get('/beranda', MemberBerandaController::class)->name('beranda');
 
-        Route::get('/absensi', [MemberPlaceholderController::class, 'show'])
-            ->defaults('title', 'Absensi')
-            ->defaults('subtitle', 'Check-in dan Check-out sesuai jadwal shift hari ini.')
-            ->defaults('phase', 'Batch 3')
-            ->name('absensi');
+        Route::get('/absensi', [MemberAttendanceController::class, 'index'])->name('absensi');
+        Route::post('/absensi/{schedule}/check-in', [MemberAttendanceController::class, 'checkIn'])->name('absensi.check-in');
+        Route::post('/absensi/{schedule}/check-out', [MemberAttendanceController::class, 'checkOut'])->name('absensi.check-out');
 
-        Route::get('/tugas', [MemberPlaceholderController::class, 'show'])
-            ->defaults('title', 'Tugas')
-            ->defaults('subtitle', 'Daftar tugas shift hari ini untuk seluruh bagian kerja Anda.')
-            ->defaults('phase', 'Batch 4')
-            ->name('tugas');
+        Route::get('/tugas', [MemberTaskController::class, 'index'])->name('tugas');
+        Route::patch('/tugas/{assignment}/toggle', [MemberTaskController::class, 'toggle'])->name('tugas.toggle');
 
-        Route::get('/riwayat', [MemberPlaceholderController::class, 'show'])
-            ->defaults('title', 'Riwayat')
-            ->defaults('subtitle', 'Riwayat kehadiran dan status jadwal kerja Anda.')
-            ->defaults('phase', 'Batch 3')
-            ->name('riwayat');
+        Route::get('/riwayat', MemberHistoryController::class)->name('riwayat');
 
         Route::get('/profil', function () {
             return view('member.profil', [
@@ -135,15 +143,11 @@ Route::prefix('member')
             ]);
         })->name('profil');
 
-        Route::get('/izin', [MemberPlaceholderController::class, 'show'])
-            ->defaults('title', 'Pengajuan Izin / Sakit')
-            ->defaults('subtitle', 'Ajukan izin atau sakit dan pantau status persetujuan Admin.')
-            ->defaults('phase', 'Batch 3')
-            ->name('izin');
+        Route::get('/izin', [MemberLeaveRequestController::class, 'index'])->name('izin');
+        Route::get('/izin/ajukan', [MemberLeaveRequestController::class, 'create'])->name('izin.create');
+        Route::post('/izin', [MemberLeaveRequestController::class, 'store'])->name('izin.store');
+        Route::get('/izin/{leave}', [MemberLeaveRequestController::class, 'show'])->name('izin.show');
 
-        Route::get('/pengumuman', [MemberPlaceholderController::class, 'show'])
-            ->defaults('title', 'Pengumuman Toko')
-            ->defaults('subtitle', 'Informasi dan pengumuman resmi dari Admin toko.')
-            ->defaults('phase', 'Batch 5')
-            ->name('pengumuman');
+        Route::get('/pengumuman', [MemberAnnouncementController::class, 'index'])->name('pengumuman');
+        Route::get('/pengumuman/{announcement}', [MemberAnnouncementController::class, 'show'])->name('pengumuman.show');
     });
