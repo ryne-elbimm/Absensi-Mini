@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#00652C">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
     <title>{{ $title ?? 'Beranda' }} — Absensi Mini</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,7 +79,7 @@
             </a>
         </header>
 
-        <main class="flex-1 w-full max-w-3xl mx-auto p-4 sm:p-6 space-y-4">
+        <main class="flex-1 w-full max-w-3xl mx-auto p-4 sm:p-6 space-y-4 animate-enter">
             @if (session('success'))
                 <x-ui.alert type="success" :message="session('success')" />
             @endif

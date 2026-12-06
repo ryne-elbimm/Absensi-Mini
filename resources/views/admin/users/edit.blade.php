@@ -65,11 +65,11 @@
                     @csrf
                     <div>
                         <label for="reset_password" class="block text-xs font-medium text-ink mb-1">Password Baru</label>
-                        <input id="reset_password" name="password" type="password" required class="w-full min-h-[44px] rounded-lg border border-outline px-3 text-sm text-ink">
+                        <x-ui.password-input id="reset_password" name="password" :required="true" autocomplete="new-password" placeholder="Minimal 6 karakter" />
                     </div>
                     <div>
                         <label for="reset_password_confirmation" class="block text-xs font-medium text-ink mb-1">Konfirmasi Password Baru</label>
-                        <input id="reset_password_confirmation" name="password_confirmation" type="password" required class="w-full min-h-[44px] rounded-lg border border-outline px-3 text-sm text-ink">
+                        <x-ui.password-input id="reset_password_confirmation" name="password_confirmation" :required="true" autocomplete="new-password" placeholder="Ulangi password baru" />
                     </div>
                     <button type="submit" class="w-full min-h-[44px] rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-on-primary cursor-pointer">
                         Reset Password

@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#00652C">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
     <title>{{ $title ?? 'Admin' }} — Absensi Mini</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,9 +29,9 @@
 @endphp
 
 <div class="flex min-h-dvh">
-    <div id="admin-backdrop" class="fixed inset-0 z-40 hidden bg-ink/40 lg:hidden" aria-hidden="true"></div>
+    <div id="admin-backdrop" class="fixed inset-0 z-40 hidden bg-ink/40 backdrop-blur-[1px] transition-opacity duration-200 lg:hidden" aria-hidden="true"></div>
 
-    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-outline/70 bg-surface-card transition-transform duration-200 lg:static lg:translate-x-0 min-h-dvh">
+    <aside id="admin-sidebar" aria-label="Sidebar Admin" class="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[82vw] -translate-x-full flex-col border-r border-outline/70 bg-surface-card shadow-xl transition-transform duration-200 ease-out lg:static lg:w-64 lg:max-w-none lg:translate-x-0 lg:shadow-none min-h-dvh">
         <div class="flex items-center justify-between border-b border-outline/60 px-4 py-4">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-w-0">
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary">
@@ -100,7 +103,7 @@
             </div>
         </header>
 
-        <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-5">
+        <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-5 animate-enter">
             @if (session('success'))
                 <x-ui.alert type="success" :message="session('success')" />
             @endif
@@ -124,11 +127,27 @@
             if (!sidebar || !backdrop) return;
             sidebar.classList.toggle('-translate-x-full', !open);
             backdrop.classList.toggle('hidden', !open);
+            document.body.classList.toggle('overflow-hidden', open);
+            openBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
         }
 
         openBtn?.addEventListener('click', () => setDrawer(true));
         closeBtn?.addEventListener('click', () => setDrawer(false));
         backdrop?.addEventListener('click', () => setDrawer(false));
+
+        sidebar?.querySelectorAll('nav a').forEach((link) => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) {
+                    setDrawer(false);
+                }
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                document.body.classList.remove('overflow-hidden');
+            }
+        });
     })();
 </script>
 </body>
