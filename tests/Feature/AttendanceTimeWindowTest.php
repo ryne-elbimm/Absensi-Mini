@@ -25,6 +25,9 @@ class AttendanceTimeWindowTest extends TestCase
 
     public function test_check_in_window_before_open_at_open_before_start_at_cutoff_and_after_cutoff(): void
     {
+        Setting::setValue('late_tolerance_minutes', '10', 'attendance');
+        Setting::setValue('checkin_window_before_minutes', '60', 'attendance');
+
         $this->assertSame('Asia/Jakarta', config('app.timezone'));
         $this->assertSame('10', Setting::getValue('late_tolerance_minutes'));
 

@@ -7,6 +7,17 @@
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" type="image/svg+xml" href="/images/icon.svg">
     <title>Masuk — Absensi Mini</title>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('absensi-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (saved === 'dark' || (!saved && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (_) {}
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -26,14 +37,17 @@
     </div>
 
     {{-- Top Brand Header --}}
-    <header class="relative z-10 w-full max-w-md mx-auto pt-2 pb-4 flex items-center gap-3 animate-enter">
-        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary shadow-sm">
-            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">storefront</span>
+    <header class="relative z-10 w-full max-w-md mx-auto pt-2 pb-4 flex items-center justify-between gap-3 animate-enter">
+        <div class="flex items-center gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary shadow-sm">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">storefront</span>
+            </div>
+            <div>
+                <span class="font-display text-lg font-bold text-ink block leading-tight">Absensi Mini</span>
+                <span class="text-xs text-ink-muted block">Operasional Toserba</span>
+            </div>
         </div>
-        <div>
-            <span class="font-display text-lg font-bold text-ink block leading-tight">Absensi Mini</span>
-            <span class="text-xs text-ink-muted block">Operasional Toserba</span>
-        </div>
+        <x-ui.theme-toggle />
     </header>
 
     {{-- Main Login Card --}}

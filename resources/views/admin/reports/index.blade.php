@@ -1,5 +1,5 @@
 <x-layouts.admin title="Laporan Absensi" subtitle="Rekap kehadiran, ringkasan izin, dan ekspor Excel">
-    <form method="GET" action="{{ route('admin.laporan') }}" class="rounded-xl border border-outline/60 bg-surface-card p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+    <form method="GET" action="{{ route('admin.laporan') }}" data-skeleton-form data-skeleton-target="#report-skeleton" data-skeleton-hide="#report-results" class="rounded-xl border border-outline/60 bg-surface-card p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
         <input type="date" name="date_from" value="{{ $filters['date_from'] }}" class="min-h-[44px] rounded-lg border border-outline px-3 text-sm font-mono text-ink">
         <input type="date" name="date_to" value="{{ $filters['date_to'] }}" class="min-h-[44px] rounded-lg border border-outline px-3 text-sm font-mono text-ink">
         <select name="user_id" class="min-h-[44px] rounded-lg border border-outline bg-surface-card px-3 text-sm text-ink">
@@ -49,6 +49,9 @@
         </div>
     </section>
 
+    <x-ui.skeleton id="report-skeleton" :rows="4" />
+
+    <div id="report-results" class="space-y-4">
     @if ($schedules->isEmpty())
         <div class="rounded-xl border border-outline/60 bg-surface-card p-8 text-center">
             <p class="text-sm text-ink-muted">Tidak ada data jadwal pada periode dan filter yang dipilih.</p>
@@ -118,4 +121,5 @@
         </div>
         <div>{{ $schedules->links() }}</div>
     @endif
+    </div>
 </x-layouts.admin>

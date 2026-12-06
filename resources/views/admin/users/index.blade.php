@@ -1,6 +1,6 @@
 <x-layouts.admin title="Karyawan & Akun" subtitle="Kelola data karyawan, akun login, role, dan status aktif">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <form method="GET" action="{{ route('admin.karyawan-akun') }}" class="flex flex-wrap items-center gap-2 flex-1">
+        <form method="GET" action="{{ route('admin.karyawan-akun') }}" data-skeleton-form data-skeleton-target="#users-skeleton" data-skeleton-hide="#users-results" class="flex flex-wrap items-center gap-2 flex-1">
             <input
                 type="search"
                 name="q"
@@ -30,6 +30,9 @@
         </a>
     </div>
 
+    <x-ui.skeleton id="users-skeleton" :rows="4" />
+
+    <div id="users-results" class="space-y-3">
     @if ($users->isEmpty())
         <div class="rounded-xl border border-outline/60 bg-surface-card p-8 text-center space-y-2">
             <p class="font-display text-base font-semibold text-ink">Tidak ada data karyawan</p>
@@ -114,4 +117,5 @@
 
         <div>{{ $users->links() }}</div>
     @endif
+    </div>
 </x-layouts.admin>
