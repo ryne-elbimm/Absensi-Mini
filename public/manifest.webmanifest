@@ -1,0 +1,18 @@
+{
+  "name": "Absensi Mini — Operasional Toserba",
+  "short_name": "Absensi Mini",
+  "description": "Aplikasi absensi, jadwal shift, izin, dan tugas operasional toserba.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6FBF2",
+  "theme_color": "#00652C",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/images/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
