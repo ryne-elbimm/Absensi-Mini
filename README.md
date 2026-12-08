@@ -1,66 +1,113 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Absensi Mini
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Employee Attendance Management System**
 
-## About Laravel
+Absensi Mini adalah aplikasi manajemen kehadiran karyawan berbasis web yang dibangun menggunakan Laravel 12 dan MySQL. Aplikasi ini membantu pengelolaan karyawan, jadwal kerja, absensi, perizinan, dan pembagian tugas dalam satu sistem.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Admin
+- Dashboard ringkasan aktivitas.
+- Manajemen karyawan dan akun.
+- Manajemen bagian kerja.
+- Pengaturan shift dan jadwal kerja.
+- Pengelolaan absensi dan pengajuan izin.
+- Manajemen dan distribusi tugas.
+- Laporan kehadiran dengan ekspor Excel.
+- Pengumuman dan pengaturan aplikasi.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Member
+- Melakukan check-in dan check-out.
+- Melihat jadwal kerja.
+- Melihat dan menyelesaikan tugas.
+- Mengajukan izin atau sakit.
+- Melihat riwayat absensi.
+- Mengakses pengumuman dan profil.
 
-## Learning Laravel
+## Tech Stack
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Teknologi | Kegunaan |
+|---|---|
+| Laravel 12 | Backend framework |
+| PHP 8.3 | Backend language |
+| MySQL | Database |
+| Blade | Template engine |
+| Tailwind CSS v4 | Styling |
+| JavaScript | Interaktivitas |
+| Vite | Asset bundler |
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## UI & Experience
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Responsive dan mobile-first design.
+- Dark Mode dan Light Mode.
+- Animasi dan transisi antarmuka.
+- Skeleton loading.
+- Dua hak akses: Admin dan Member.
 
-## Laravel Sponsors
+## Installation
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Pastikan sudah menginstal PHP 8.3, Composer, Node.js, dan MySQL.
 
-### Premium Partners
+1. Clone repository:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+   ```bash
+   git clone <repository-url>
+   cd absensi-mini
+   ```
 
-## Contributing
+2. Install dependencies:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   ```bash
+   composer install
+   npm install
+   ```
 
-## Code of Conduct
+3. Buat file environment:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```bash
+   cp .env.example .env
+   ```
 
-## Security Vulnerabilities
+4. Atur koneksi database di file `.env`, kemudian buat database bernama `absensi_mini`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+5. Generate application key:
 
-## License
+   ```bash
+   php artisan key:generate
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6. Jalankan migrasi database:
+
+   ```bash
+   php artisan migrate
+   ```
+
+7. Jalankan aplikasi:
+
+   ```bash
+   npm run dev
+   ```
+
+   Buka terminal baru, lalu jalankan:
+
+   ```bash
+   php artisan serve
+   ```
+
+   Akses aplikasi melalui `http://127.0.0.1:8000`.
+
+## Project Status
+
+**Development Completed**
+
+Aplikasi telah selesai dikembangkan dan diuji di lingkungan lokal. Deployment belum dilakukan.
+
+## Author
+
+**M. Bima Andika Permana Putra**
+
+Student — Software Engineering (RPL)
+
+---
+
+*Built as a learning project to explore web development, database relationships, authentication, and responsive UI design.*
