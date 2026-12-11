@@ -10,6 +10,7 @@ class AttendanceLog extends Model
     public $timestamps = false;
 
     public const ACTION_CREATE = 'create';
+
     public const ACTION_UPDATE = 'update';
 
     protected $fillable = [

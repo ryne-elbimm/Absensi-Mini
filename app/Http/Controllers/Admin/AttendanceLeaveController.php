@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ManualAttendanceRequest;
 use App\Http\Requests\Admin\ReviewLeaveRequest;
-use App\Models\Attendance;
 use App\Models\Department;
 use App\Models\LeaveRequest;
 use App\Models\Shift;

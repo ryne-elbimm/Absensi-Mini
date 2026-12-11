@@ -9,10 +9,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Attendance extends Model
 {
     public const STATUS_PRESENT = 'present';
+
     public const STATUS_LATE = 'late';
+
     public const STATUS_ABSENT = 'absent';
+
     public const STATUS_LEAVE = 'leave';
+
     public const STATUS_SICK = 'sick';
+
     public const STATUS_INCOMPLETE = 'incomplete';
 
     protected $fillable = [

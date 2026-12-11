@@ -9,10 +9,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class LeaveRequest extends Model
 {
     public const TYPE_IZIN = 'izin';
+
     public const TYPE_SAKIT = 'sakit';
 
     public const STATUS_PENDING = 'pending';
+
     public const STATUS_APPROVED = 'approved';
+
     public const STATUS_REJECTED = 'rejected';
 
     protected $fillable = [
